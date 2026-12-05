@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.4](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.3...v0.5.4) (2026-12-05)
+
+
+### Features
+
+* **streams:** add events:catalog-runs stream and catalog.run events ([#95](https://github.com/tclavelloux/promy-event-bus/issues/95)) ([3bd2b11](https://github.com/tclavelloux/promy-event-bus/commit/3bd2b11ac18bf5decfd5403573a5a5cd465a34d5))
+
+
+### Build System
+
+* **deps:** bump the gomod group with 2 updates ([#97](https://github.com/tclavelloux/promy-event-bus/issues/97)) ([96b1dc0](https://github.com/tclavelloux/promy-event-bus/commit/96b1dc0e085826ed553f4e3e6dd2d02fca7f3343))
+
+
+### Miscellaneous
+
+* **pre-commit:** bump governance hooks to hooks/v1.20.0 ([#98](https://github.com/tclavelloux/promy-event-bus/issues/98)) ([f74190d](https://github.com/tclavelloux/promy-event-bus/commit/f74190d88a4c34e7654b6fc9e0932a3340a37347))
+
 ## [0.5.3](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.2...v0.5.3) (2026-11-17)
 
 
