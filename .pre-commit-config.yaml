@@ -6,7 +6,7 @@ default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/tclavelloux/promy-github-workflows
-    rev: hooks/v1.21.0
+    rev: hooks/v1.24.0
     hooks:
       - id: no-direct-commit-to-main
       - id: workflow-sync
@@ -21,9 +21,11 @@ repos:
         stages: [pre-commit]
       - id: check-added-large-files
         stages: [pre-commit]
+        args: [--maxkb=1024, --enforce-all]
       - id: check-yaml
       - id: check-json
       - id: check-merge-conflict
+        args: [--assume-in-merge]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v3.6.0
