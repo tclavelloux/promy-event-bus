@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.5.4](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.3...v0.5.4) (2026-12-11)
+
+
+### Features
+
+* **streams:** add events:catalog-runs stream and catalog.run events ([#95](https://github.com/tclavelloux/promy-event-bus/issues/95)) ([3bd2b11](https://github.com/tclavelloux/promy-event-bus/commit/3bd2b11ac18bf5decfd5403573a5a5cd465a34d5))
+
+
+### Bug Fixes
+
+* **deps:** patch GO-2026-7052 ([#102](https://github.com/tclavelloux/promy-event-bus/issues/102)) ([6cd6deb](https://github.com/tclavelloux/promy-event-bus/commit/6cd6deb29b0f86bbf15d4dfebc1ededa41a0574e))
+
+
+### Build System
+
+* **deps:** bump the gomod group with 2 updates ([#97](https://github.com/tclavelloux/promy-event-bus/issues/97)) ([96b1dc0](https://github.com/tclavelloux/promy-event-bus/commit/96b1dc0e085826ed553f4e3e6dd2d02fca7f3343))
+* **deps:** bump the gomod group with 6 updates ([#100](https://github.com/tclavelloux/promy-event-bus/issues/100)) ([b531444](https://github.com/tclavelloux/promy-event-bus/commit/b5314449648c5dfcaf8bb56c5107054e1a5db8d7))
+
+
+### Continuous Integration
+
+* **governance:** adopt hooks/v1.24.0 and the reusable gitleaks workflow ([#101](https://github.com/tclavelloux/promy-event-bus/issues/101)) ([ab3cc6a](https://github.com/tclavelloux/promy-event-bus/commit/ab3cc6a85d4c2d3a38fe366e6bb4b8d72988da06))
+
+
+### Miscellaneous
+
+* **pre-commit:** adopt hooks/v1.21.0 and go-test-coverage 2.23.1 ([#99](https://github.com/tclavelloux/promy-event-bus/issues/99)) ([b475567](https://github.com/tclavelloux/promy-event-bus/commit/b475567fab8c6db1ee9843b500ff08b39f74345e))
+* **pre-commit:** bump governance hooks to hooks/v1.20.0 ([#98](https://github.com/tclavelloux/promy-event-bus/issues/98)) ([f74190d](https://github.com/tclavelloux/promy-event-bus/commit/f74190d88a4c34e7654b6fc9e0932a3340a37347))
+
 ## [0.5.3](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.2...v0.5.3) (2026-11-17)
 
 
