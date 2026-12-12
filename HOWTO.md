@@ -1241,7 +1241,7 @@ The Go hooks call [`scripts/golangci-lint.sh`](scripts/golangci-lint.sh) and [`s
 - `coverage`: reusable `go-coverage/v2`; needs `test`; thresholds from [`.testcoverage.yml`](.testcoverage.yml).
 - `gitleaks`: scans the PR commit range. No `docker` job: this is a library.
 - `automerge`: runs only for PRs from `dependabot[bot]` or `promy-fleet-bot[bot]`; needs every other job green.
-- [`registry.yaml`](.github/workflows/registry.yaml): on PRs touching `registry/**`, runs `scripts/validate-registry.sh`.
+- [`registry.yaml`](.github/workflows/registry.yaml): on every PR; runs `scripts/validate-registry.sh` (see the workflow for the change detection).
 - [`release-please.yml`](.github/workflows/release-please.yml): reusable release-please workflow on push to `main`.
 - [`vuln-fix.yml`](.github/workflows/vuln-fix.yml): weekly and on `workflow_dispatch`; opens a fix PR for failing `govulncheck`.
 - [`dependabot.yml`](.github/dependabot.yml): weekly gomod and github-actions updates; minor and patch grouped, majors stay individual PRs.

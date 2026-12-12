@@ -142,7 +142,7 @@ Adding a new event:
 
 1. Open a PR adding `registry/streams/<domain>/events/<event-name>.yaml`.
 2. Follow the schema: `name`, `tier`, `description`, `fields` (with `type`, `format`, `required`, `description`), `example`.
-3. [`registry.yaml`](.github/workflows/registry.yaml) runs [`scripts/validate-registry.sh`](scripts/validate-registry.sh) on PRs touching `registry/**`. Fix every reported error before merging.
+3. [`registry.yaml`](.github/workflows/registry.yaml) runs [`scripts/validate-registry.sh`](scripts/validate-registry.sh) on every PR. Fix every reported error before merging.
 4. PR merged = the event contract is official.
 5. Implement the event struct in your service's `internal/events/` package.
 
