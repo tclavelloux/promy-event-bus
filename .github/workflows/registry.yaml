@@ -1,9 +1,9 @@
 name: Validate Event Registry
 
+# No `paths:` filter: a path-filtered workflow reports nothing on other PRs, so
+# `validate` could not be a required check. Change detection runs in the job instead.
 on:
   pull_request:
-    paths:
-      - 'registry/**'
 
 permissions:
   contents: read
@@ -15,9 +15,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # merge-base diff below needs the base history
+      - name: Detect registry changes
+        id: changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          rc=0
+          git diff --quiet "origin/${BASE_REF}...HEAD" -- registry/ scripts/validate-registry.sh .github/workflows/registry.yaml || rc=$?
+          case "$rc" in
+            0) echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No registry change: validation skipped." ;;
+            1) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::git diff failed (exit ${rc})"; exit "$rc" ;;
+          esac
       # yq is pinned to an exact release and verified against its published SHA-256
       # (mikefarah/yq `checksums`, SHA-256 column). To bump: change both values together.
       - name: Install yq
+        if: steps.changes.outputs.changed == 'true'
         env:
           YQ_VERSION: v4.54.1
           YQ_SHA256: 8e34fc298390875de416e6a4afcb8cabeceb25d9aa8506c1a2f9353cf702ea5f
@@ -26,4 +40,5 @@ jobs:
           echo "${YQ_SHA256}  /usr/local/bin/yq" | sha256sum -c -
           chmod +x /usr/local/bin/yq
       - name: Validate registry
+        if: steps.changes.outputs.changed == 'true'
         run: bash scripts/validate-registry.sh
