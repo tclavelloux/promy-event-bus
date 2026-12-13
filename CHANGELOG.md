@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.5](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.4...v0.5.5) (2026-12-13)
+
+
+### Continuous Integration
+
+* **registry:** report validate on every PR so it can be required ([#103](https://github.com/tclavelloux/promy-event-bus/issues/103)) ([fdc6042](https://github.com/tclavelloux/promy-event-bus/commit/fdc6042c40eea3c06142dc5fd6b99ee5e866530b))
+
+
+### Documentation
+
+* drop the dated changelog block from HOWTO ([#106](https://github.com/tclavelloux/promy-event-bus/issues/106)) ([dc0c703](https://github.com/tclavelloux/promy-event-bus/commit/dc0c703e31fa6ebe288d3fd2439c3a1b265dd2c8))
+* refresh README and HOWTO ([#105](https://github.com/tclavelloux/promy-event-bus/issues/105)) ([9e484c6](https://github.com/tclavelloux/promy-event-bus/commit/9e484c64bfe02cc20ef111bf25a02bdc9cde1abf))
+
 ## [0.5.4](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.3...v0.5.4) (2026-12-11)
 
 
