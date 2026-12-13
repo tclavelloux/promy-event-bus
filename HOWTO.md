@@ -1226,7 +1226,7 @@ make setup             # pre-commit install --install-hooks (pre-commit, commit-
 
 | Stage | Checks |
 |---|---|
-| `pre-commit` | `no-direct-commit-to-main` (shared hook, blocks commits on `main`), `workflow-sync` (shared hook, fleet workflow drift check), golangci-lint (pinned), `golangci-lint fmt --diff`, config verify, `go mod tidy` check, gitleaks, whitespace/YAML hygiene |
+| `pre-commit` | `no-direct-commit-to-main` (shared hook, blocks commits on `main`), `workflow-sync` (shared hook, fleet workflow drift check), golangci-lint (pinned), `golangci-lint fmt --diff`, config verify, `go mod tidy` check, gitleaks, whitespace/YAML/JSON hygiene, merge-conflict markers, large-file guard (every file, not only added ones) |
 | `commit-msg` | Conventional Commits |
 | `pre-push` | `make check-coverage`: full race suite, then thresholds from [`.testcoverage.yml`](.testcoverage.yml) (also read by the CI `coverage` job). Runs on every push, including pushes without `.go` files. Also `go-vuln` (shared hook) |
 
@@ -1239,7 +1239,7 @@ The Go hooks call [`scripts/golangci-lint.sh`](scripts/golangci-lint.sh) and [`s
 - `lint`, `vuln`: reusable workflows from `promy-github-workflows` (`go-lint/v1`, `go-vuln/v1`). `lint` runs with `workflow-sync: true` (fails when `.github/workflows/` drifts from the fleet copies) and `zizmor: true` (audits workflows; config in [`.github/zizmor.yml`](.github/zizmor.yml)).
 - `test`: reusable `go-test/v1` with `redis: true`: `go test -race` against a Redis container (`REDIS_TEST_DSN=redis://localhost:6379/15`); uploads the coverage profile.
 - `coverage`: reusable `go-coverage/v2`; needs `test`; thresholds from [`.testcoverage.yml`](.testcoverage.yml).
-- `gitleaks`: scans the PR commit range. No `docker` job: this is a library.
+- `gitleaks`: reusable `gitleaks/v1`; scans the PR commit range. No `docker` job: this is a library.
 - `automerge`: runs only for PRs from `dependabot[bot]` or `promy-fleet-bot[bot]`; needs every other job green.
 - [`registry.yaml`](.github/workflows/registry.yaml): on every PR; runs `scripts/validate-registry.sh` (see the workflow for the change detection).
 - [`release-please.yml`](.github/workflows/release-please.yml): reusable release-please workflow on push to `main`.

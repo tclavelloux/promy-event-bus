@@ -176,5 +176,6 @@ Full split: [HOWTO.md > Scope Split](HOWTO.md#scope-split).
 - [promy-user](https://github.com/tclavelloux/promy-user) — user management service
 - [promy-identifier](https://github.com/tclavelloux/promy-identifier) — AI product identification service
 - [promy-crm](https://github.com/tclavelloux/promy-crm) — CRM service
+- [promy-market-catalog](https://github.com/tclavelloux/promy-market-catalog) — distributor leaflet and store scrapers
 
-<!-- readme-updated-at: 008d220 -->
+<!-- readme-updated-at: fdc6042 -->
