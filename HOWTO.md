@@ -1,19 +1,6 @@
 # HOWTO: Integrating promy-event-bus in a Yokai Service
 
-> **Version**: 2.10 - catalog run events (November 2026)
->
-> **Changelog:**
-> - v2.10: `events:catalog-runs` registered (owner `promy-market-catalog`, Tier 2): `catalog.run.completed`, `catalog.run.failed`
-> - v2.9: publisher injects W3C `traceparent`/`tracestate` into metadata; subscriber starts a `<stream>.process` consumer span; `redis.WithLogger` / `redis.WithTracerProvider` options; logger is the default sink behind `OnError`
-> - v2.8: `SubscriptionConfig.OnError` reports errors the subscriber swallows (DLQ publish, retry requeue, ACK, metadata); delivery unchanged
-> - v2.7: `events:identifications` dropped; `promy-identifier` owns no stream until it publishes an event
-> - v2.6: `product.identified` moved from `events:identifications` to `events:products` (owner `promy-product`, Tier 2)
-> - v2.5: DLQ publish contract aligned with the subscriber code (#58); CI/automation and pre-commit sections refreshed
-> - v2.4: Quick Start (plain Go) and "Developing promy-event-bus" moved here from the README; DLQ replay flags and semantics; per-stream override accessor; "add event" and "add stream" FAQ steps now go through the registry
-> - v2.3: DLQ routing is now automatic via `DLQPublisher` on `SubscriptionConfig`; added DLQ section; updated worker example with DLQ fields; removed stale `Data()` prerequisite warning; fixed `EventTime()` method name in examples
-> - v2.2: Tier 1 publish pattern documented as "publish-before-commit" (publish inside open DB transaction, commit only after Redis confirms); replaces naive synchronous publish that had a partial-failure window; transactional outbox deferred to Phase 7
-> - v2.1: Stream ownership map - consumers column removed (each service manages its own subscriptions independently); `events:products` ownership corrected to `promy-product`; `events:identifications` added as `promy-identifier`'s own stream; single-owner rule made explicit
-> - v2.0: `promy-event-bus` scope reduced to infrastructure only - event payload structs moved to each service; `Data() string` added to `Event` interface; tiers renamed (Tier 1 = critical, Tier 2 = best-effort); DLQ introduced; consumer DTOs replace shared event structs; per-stream config structure cleaned up
+Release history: [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
