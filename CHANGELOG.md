@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.5.5](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.4...v0.5.5) (2026-12-19)
+
+
+### Features
+
+* **registry:** carry email and plan details on subscription events ([#108](https://github.com/tclavelloux/promy-event-bus/issues/108)) ([5851cf3](https://github.com/tclavelloux/promy-event-bus/commit/5851cf301b477ccde4d7d5c6f7167ea6a2e11011))
+
+
+### Build System
+
+* **deps:** bump the gomod group with 2 updates ([#110](https://github.com/tclavelloux/promy-event-bus/issues/110)) ([442d269](https://github.com/tclavelloux/promy-event-bus/commit/442d2690c6b66c4398689c4010c9f960a8456f4f))
+* **deps:** bump the gomod group with 3 updates ([#107](https://github.com/tclavelloux/promy-event-bus/issues/107)) ([98f97c0](https://github.com/tclavelloux/promy-event-bus/commit/98f97c07dd2b4a42236764c65a6156222d270031))
+
+
+### Continuous Integration
+
+* **governance:** adopt hooks/v1.25.0 and ignore dolthub/vitess in dependabot ([#109](https://github.com/tclavelloux/promy-event-bus/issues/109)) ([ec47539](https://github.com/tclavelloux/promy-event-bus/commit/ec47539f20e7a2c72e82d83fab8596f79922efda))
+* **registry:** report validate on every PR so it can be required ([#103](https://github.com/tclavelloux/promy-event-bus/issues/103)) ([fdc6042](https://github.com/tclavelloux/promy-event-bus/commit/fdc6042c40eea3c06142dc5fd6b99ee5e866530b))
+
+
+### Documentation
+
+* drop the dated changelog block from HOWTO ([#106](https://github.com/tclavelloux/promy-event-bus/issues/106)) ([dc0c703](https://github.com/tclavelloux/promy-event-bus/commit/dc0c703e31fa6ebe288d3fd2439c3a1b265dd2c8))
+* refresh README and HOWTO ([#105](https://github.com/tclavelloux/promy-event-bus/issues/105)) ([9e484c6](https://github.com/tclavelloux/promy-event-bus/commit/9e484c64bfe02cc20ef111bf25a02bdc9cde1abf))
+* refresh README and HOWTO ([#111](https://github.com/tclavelloux/promy-event-bus/issues/111)) ([977795c](https://github.com/tclavelloux/promy-event-bus/commit/977795cb9ca35257d80475d38ed94e1f4bd8d743))
+
 ## [0.5.4](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.3...v0.5.4) (2026-12-11)
 
 
