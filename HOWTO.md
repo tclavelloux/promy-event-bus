@@ -104,14 +104,14 @@ unknown fields are silently ignored during JSON unmarshalling.
 Only the owning service publishes to it. Which services consume a given stream
 is each consuming service's own concern - it is not tracked here.
 
-| Stream | Owner (Producer) | Default Tier |
-|---|---|---|
-| `events:users` | `promy-user` | Tier 1 + Tier 2 (mixed - see Event Criticality Tiers) |
-| `events:subscriptions` | `promy-subscription` | Tier 1 |
-| `events:promotions` | `promy-product` | Tier 2 |
-| `events:products` | `promy-product` | Tier 2 (`product.created`, `product.identified`) |
-| `events:catalog-runs` | `promy-market-catalog` | Tier 2 |
-| `events:dlq` | platform (subscriber failure path only) | n/a |
+| Stream | Owner (Producer) |
+|---|---|
+| `events:users` | `promy-user` |
+| `events:subscriptions` | `promy-subscription` |
+| `events:promotions` | `promy-product` |
+| `events:products` | `promy-product` |
+| `events:catalog-runs` | `promy-market-catalog` |
+| `events:dlq` | platform (subscriber failure path only) |
 
 **Rules:**
 - A service publishes **only to its own stream**. Never to another service's stream.
@@ -381,22 +381,9 @@ subscriber's failure handling.
 | **Acceptable loss?** | No | Yes |
 | **Publish pattern** | Synchronous (blocks until Redis confirms) | Fire-and-forget goroutine |
 | **Subscriber on failure** | Set `DLQPublisher`: routed to `events:dlq` after retries exhausted | Leave `DLQPublisher` nil: dropped after retries |
-| **Examples** | `subscription.started`, `user.registered` (onboarding) | Push notifications, analytics, search indexing |
+| **Examples** | Onboarding, billing confirmation | Push notifications, analytics, search indexing |
 
-### Event tier reference
-
-| Event | Stream | Tier | Rationale |
-|---|---|---|---|
-| `user.registered` | `events:users` | **Tier 1** | Drives onboarding - welcome email must be sent |
-| `user.preferences.updated` | `events:users` | Tier 2 | Personalization - stale for a moment is acceptable |
-| `user.location.updated` | `events:users` | Tier 2 | High-frequency, self-correcting |
-| `subscription.started` | `events:subscriptions` | **Tier 1** | Triggers onboarding and the subscription confirmation email |
-| `subscription.cancelled` | `events:subscriptions` | **Tier 1** | Fired when access ends; triggers the cancellation email |
-| `promotion.created` | `events:promotions` | Tier 2 | Push notification - user can discover promotion later |
-| `product.created` | `events:products` | Tier 2 | Enrichment pipeline trigger |
-| `product.identified` | `events:products` | Tier 2 | Emitted by `promy-product` when a promotion is linked to a product - missing event caught on next pass |
-| `catalog.run.completed` | `events:catalog-runs` | Tier 2 | Run analytics - loss acceptable; failure alerting does not depend on it |
-| `catalog.run.failed` | `events:catalog-runs` | Tier 2 | Run analytics - loss acceptable; failure alerting does not depend on it |
+Each event's tier is the `tier` field of its contract in [`registry/streams/`](registry/streams/): the registry is the only source.
 
 ### [WARNING] Rule: Tier 1 events must not use `PublishEvent()` (fire-and-forget)
 
@@ -719,7 +706,7 @@ func (s *DefaultService) Register(ctx context.Context, user *User) error {
         return err
     }
 
-    // user.registered is Tier 1 -- publish-before-commit pattern
+    // registry tier 1 -- publish-before-commit pattern
     event := localevents.NewUserRegisteredEvent(user.ID, user.Email)
     if err := s.publisher.Publish(ctx, promystreams.StreamUsers, event); err != nil {
         return fmt.Errorf("publish failed, rolling back: %w", err)
@@ -733,7 +720,7 @@ func (s *DefaultService) UpdateLocation(ctx context.Context, userID string, lat,
         return err
     }
 
-    // user.location.updated is Tier 2 -- fire-and-forget
+    // registry tier 2 -- fire-and-forget
     event := localevents.NewUserLocationUpdatedEvent(userID, lat, lng)
     eb.PublishEvent(ctx, s.publisher, promystreams.StreamUsers, event)
 
@@ -1305,9 +1292,9 @@ internal/
 
 ## FAQ
 
-### Q: Can I use `PublishEvent()` for a `subscription.started` event?
+### Q: Can I use `PublishEvent()` for a Tier 1 event?
 
-**No.** `subscription.started` is Tier 1. Use synchronous `publisher.Publish()` and
+**No.** Use synchronous `publisher.Publish()` and
 return the error to the caller if it fails. The user's HTTP request should return 500
 rather than silently losing a business-critical event.
 
