@@ -390,8 +390,8 @@ subscriber's failure handling.
 | `user.registered` | `events:users` | **Tier 1** | Drives onboarding - welcome email must be sent |
 | `user.preferences.updated` | `events:users` | Tier 2 | Personalization - stale for a moment is acceptable |
 | `user.location.updated` | `events:users` | Tier 2 | High-frequency, self-correcting |
-| `subscription.started` | `events:subscriptions` | **Tier 1** | Triggers access grant and welcome flow |
-| `subscription.cancelled` | `events:subscriptions` | **Tier 1** | Triggers access revocation |
+| `subscription.started` | `events:subscriptions` | **Tier 1** | Triggers onboarding and the subscription confirmation email |
+| `subscription.cancelled` | `events:subscriptions` | **Tier 1** | Fired when access ends; triggers the cancellation email |
 | `promotion.created` | `events:promotions` | Tier 2 | Push notification - user can discover promotion later |
 | `product.created` | `events:products` | Tier 2 | Enrichment pipeline trigger |
 | `product.identified` | `events:products` | Tier 2 | Emitted by `promy-product` when a promotion is linked to a product - missing event caught on next pass |
