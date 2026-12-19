@@ -138,21 +138,6 @@ registry/streams/
   ...
 ```
 
-Registered events (fields, tier and example: follow the link to the contract):
-
-| Event | Producer | Effect per the contract |
-|---|---|---|
-| [`user.registered`](registry/streams/users/events/user.registered.yaml) | promy-user | Onboarding flow in promy-crm |
-| [`user.preferences.updated`](registry/streams/users/events/user.preferences.updated.yaml) | promy-user | Preference re-scoring |
-| [`user.location.updated`](registry/streams/users/events/user.location.updated.yaml) | promy-user | Geo-ranking of promotions |
-| [`subscription.started`](registry/streams/subscriptions/events/subscription.started.yaml) | promy-subscription | Onboarding sequence and CRM tagging; carries subscriber email, display name and plan details (name, price, currency, billing interval, period end) for the confirmation email |
-| [`subscription.cancelled`](registry/streams/subscriptions/events/subscription.cancelled.yaml) | promy-subscription | Fired when access ends (Stripe `customer.subscription.deleted`), not when cancellation is requested; cancellation email in promy-crm, skipped when the optional `email` is absent |
-| [`promotion.created`](registry/streams/promotions/events/promotion.created.yaml) | promy-product | Product identification and preference matching |
-| [`product.created`](registry/streams/products/events/product.created.yaml) | promy-product | Canonical product record created |
-| [`product.identified`](registry/streams/products/events/product.identified.yaml) | promy-product | Catalogue enrichment |
-| [`catalog.run.completed`](registry/streams/catalog-runs/events/catalog.run.completed.yaml) | promy-market-catalog | Job run exited 0 |
-| [`catalog.run.failed`](registry/streams/catalog-runs/events/catalog.run.failed.yaml) | promy-market-catalog | Job run exited non-zero |
-
 Adding a new event:
 
 1. Open a PR adding `registry/streams/<domain>/events/<event-name>.yaml`.
