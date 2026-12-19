@@ -21,8 +21,45 @@ fields:
     format: date-time
     required: true
     description: "ISO 8601 timestamp when the subscription became active."
+  email:
+    type: string
+    format: email
+    required: true
+    description: "Subscriber email address; recipient of the confirmation email."
+  user_name:
+    type: string
+    required: false
+    description: "Display name of the subscriber, used to personalise the email. Absent or empty when the user has no name (e.g. phone or Apple sign-in)."
+  plan_name:
+    type: string
+    required: true
+    description: "Human-readable name of the subscribed plan."
+  amount_cents:
+    type: number
+    required: true
+    description: "Price charged per billing interval, in minor currency units (cents)."
+  currency:
+    type: string
+    required: true
+    description: "ISO 4217 currency code, uppercase (e.g. EUR)."
+  billing_interval:
+    type: string
+    required: true
+    description: "Billing cadence: week or month."
+  current_period_end:
+    type: string
+    format: date-time
+    required: true
+    description: "ISO 8601 timestamp when the current paid period ends (next renewal date)."
 example:
   subscription_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
   user_id: "550e8400-e29b-41d4-a716-446655440000"
-  plan_id: "plan-premium"
+  plan_id: "monthly"
   started_at: "2026-05-25T10:00:00Z"
+  email: "user@example.com"
+  user_name: "Camille"
+  plan_name: "Monthly Premium"
+  amount_cents: 500
+  currency: "EUR"
+  billing_interval: "month"
+  current_period_end: "2026-06-25T10:00:00Z"
