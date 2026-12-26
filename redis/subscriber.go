@@ -154,12 +154,13 @@ func (s *Subscriber) reportError(ctx context.Context, config eventbus.Subscripti
 	e.ConsumerID = config.ConsumerID
 
 	if config.OnError == nil {
-		level := s.obs.logger.Error()
+		level := zerolog.ErrorLevel
 		if e.Stage == eventbus.StageMetadataUnmarshal {
-			level = s.obs.logger.Warn() // malformed input dropped, not a subscriber fault
+			level = zerolog.WarnLevel // malformed input dropped, not a subscriber fault
 		}
 
-		s.withFields(ctx, level, e).
+		s.obs.logger.WithLevel(level).
+			Func(eventFields(ctx, e)).
 			Str("stage", string(e.Stage)).
 			Err(e.Err).
 			Msg("event bus subscriber swallowed error")
@@ -173,22 +174,22 @@ func (s *Subscriber) reportError(ctx context.Context, config eventbus.Subscripti
 	config.OnError(ctx, e)
 }
 
-// withFields adds the subscription, message and trace identifiers of e to ev.
-func (s *Subscriber) withFields(ctx context.Context, ev *zerolog.Event, e eventbus.SubscriberError) *zerolog.Event {
-	ev = ev.
-		Str("stream", e.Stream).
-		Str("consumerGroup", e.ConsumerGroup).
-		Str("consumerId", e.ConsumerID).
-		Str("messageId", e.MessageID).
-		Str("eventId", e.EventID).
-		Str("eventType", e.EventType).
-		Int("attempt", e.Attempt)
+// eventFields adds the subscription, message and trace identifiers of e to a log event.
+func eventFields(ctx context.Context, e eventbus.SubscriberError) func(*zerolog.Event) {
+	return func(ev *zerolog.Event) {
+		ev.
+			Str("stream", e.Stream).
+			Str("consumerGroup", e.ConsumerGroup).
+			Str("consumerId", e.ConsumerID).
+			Str("messageId", e.MessageID).
+			Str("eventId", e.EventID).
+			Str("eventType", e.EventType).
+			Int("attempt", e.Attempt)
 
-	if sc := trace.SpanContextFromContext(ctx); sc.IsValid() {
-		ev = ev.Str("traceId", sc.TraceID().String()).Str("spanId", sc.SpanID().String())
+		if sc := trace.SpanContextFromContext(ctx); sc.IsValid() {
+			ev.Str("traceId", sc.TraceID().String()).Str("spanId", sc.SpanID().String())
+		}
 	}
-
-	return ev
 }
 
 // ack acknowledges msg and reports a failure to do so.
@@ -328,7 +329,7 @@ func (s *Subscriber) processMessage(ctx context.Context, config eventbus.Subscri
 			}
 		default:
 			// Documented drop (not an OnError stage): always logged.
-			s.withFields(spanCtx, s.obs.logger.Warn(), eventbus.SubscriberError{
+			s.obs.logger.Warn().Func(eventFields(spanCtx, eventbus.SubscriberError{
 				Stream:        config.Stream,
 				ConsumerGroup: config.ConsumerGroup,
 				ConsumerID:    config.ConsumerID,
@@ -336,7 +337,7 @@ func (s *Subscriber) processMessage(ctx context.Context, config eventbus.Subscri
 				EventID:       id,
 				EventType:     eventType,
 				Attempt:       attempt,
-			}).Msg("event dropped after max attempts without dlq")
+			})).Msg("event dropped after max attempts without dlq")
 		}
 	}
 
