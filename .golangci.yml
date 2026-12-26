@@ -5,6 +5,10 @@ run:
   concurrency: 8
 linters:
   settings:
+    forbidigo:
+      forbid:
+        - pattern: ^fmt\.Print.*$
+        - pattern: ^log\.(Print|Fatal|Panic).*$
     goconst:
       # In table-driven tests the repeated literal is the fixture: independent
       # data that happens to be equal, not one shared concept. Hoisting it into
@@ -27,6 +31,7 @@ linters:
     - errname
     - errorlint
     - exhaustive
+    - forbidigo
     - forcetypeassert
     - gocognit
     - goconst
@@ -49,6 +54,7 @@ linters:
     - nilerr
     - nilnil
     - nlreturn
+    - noctx
     - nolintlint
     - nosprintfhostport
     - prealloc
@@ -61,9 +67,17 @@ linters:
     - unparam
     - usestdlibvars
     - whitespace
+    - zerologlint
   exclusions:
     generated: lax
     paths:
       - third_party$
       - builtin$
       - examples$
+    rules:
+      # CLI output, examples and tests may print.
+      - path: '(^cmd/|(^|/)main\.go$|^examples/|_test\.go$)'
+        linters: [forbidigo]
+      # Tests have no caller context to propagate.
+      - path: '_test\.go$'
+        linters: [noctx]
