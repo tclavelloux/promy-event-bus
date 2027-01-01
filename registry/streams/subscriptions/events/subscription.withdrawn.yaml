@@ -1,0 +1,55 @@
+name: subscription.withdrawn
+tier: 1
+description: "Fired once when a withdrawal has been received and its refund amount computed. Triggers the acknowledgement email in promy-crm."
+fields:
+  subscription_id:
+    type: string
+    format: uuid
+    required: true
+    description: "Unique identifier of the withdrawn subscription."
+  user_id:
+    type: string
+    format: uuid
+    required: true
+    description: "User who withdrew."
+  email:
+    type: string
+    format: email
+    required: false
+    description: "Subscriber email address; recipient of the acknowledgement email. Absent when the user no longer exists in promy-user (e.g. account deleted): no email is sent."
+  plan_name:
+    type: string
+    required: true
+    description: "French display name of the subscribed plan."
+  subscribed_at:
+    type: string
+    format: date-time
+    required: true
+    description: "ISO 8601 timestamp when the subscription started."
+  withdrawn_at:
+    type: string
+    format: date-time
+    required: true
+    description: "ISO 8601 timestamp when the withdrawal was received."
+  refund_amount_cents:
+    type: number
+    required: true
+    description: "Amount refunded, in minor currency units (cents). May be zero."
+  currency:
+    type: string
+    required: true
+    description: "ISO 4217 currency code, uppercase (e.g. EUR)."
+  full_refund:
+    type: boolean
+    required: true
+    description: "True when every payment is refunded, false when the refund is pro rata."
+example:
+  subscription_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  user_id: "550e8400-e29b-41d4-a716-446655440000"
+  email: "user@example.com"
+  plan_name: "Mois VIP"
+  subscribed_at: "2026-05-25T10:00:00Z"
+  withdrawn_at: "2026-05-30T14:30:00Z"
+  refund_amount_cents: 500
+  currency: "EUR"
+  full_refund: true

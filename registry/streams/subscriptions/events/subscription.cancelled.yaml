@@ -1,6 +1,6 @@
 name: subscription.cancelled
 tier: 1
-description: "Fired when access ends, on Stripe customer.subscription.deleted, not when cancellation is requested. Triggers the cancellation email in promy-crm."
+description: "Fired when access ends, on Stripe customer.subscription.deleted, not when cancellation is requested. Not sent after a withdrawal (see subscription.withdrawn). Triggers the cancellation email in promy-crm."
 fields:
   subscription_id:
     type: string
