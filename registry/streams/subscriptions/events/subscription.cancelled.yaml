@@ -1,6 +1,6 @@
 name: subscription.cancelled
 tier: 1
-description: "Fired when access ends, on Stripe customer.subscription.deleted, not when cancellation is requested. Triggers the cancellation email in promy-crm."
+description: "Fired once Stripe has ended the subscription, not when cancellation is requested; for a withdrawal, once its refund amount is computed, with the withdrawal block. Triggers the cancellation email in promy-crm, or the withdrawal acknowledgement when the block is present."
 fields:
   subscription_id:
     type: string
@@ -16,7 +16,7 @@ fields:
     type: string
     format: email
     required: false
-    description: "Subscriber email address; recipient of the cancellation email. Absent when the user no longer exists in promy-user (e.g. account deleted): no email is sent."
+    description: "Subscriber email address; recipient of the cancellation or acknowledgement email. Absent when the user no longer exists in promy-user (e.g. account deleted): no email is sent."
   reason:
     type: string
     required: false
@@ -26,6 +26,10 @@ fields:
     format: date-time
     required: true
     description: "ISO 8601 timestamp when access ended."
+  withdrawal:
+    type: object
+    required: false
+    description: "Present only when the subscription ended by withdrawal; reason is then absent. All keys are present with it: plan_name (string, French display name of the plan), subscribed_at (string, ISO 8601, when the subscription started), withdrawn_at (string, ISO 8601, when the withdrawal was received), refund_amount_cents (number, amount refunded in cents, may be zero), currency (string, ISO 4217 code, uppercase), full_refund (boolean, true when every payment is refunded, false when pro rata)."
 example:
   subscription_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
   user_id: "550e8400-e29b-41d4-a716-446655440000"
