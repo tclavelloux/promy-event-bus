@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.6](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.5...v0.5.6) (2027-01-02)
+
+
+### Features
+
+* **registry:** carry withdrawal details in subscription.cancelled ([#115](https://github.com/tclavelloux/promy-event-bus/issues/115)) ([c03ab11](https://github.com/tclavelloux/promy-event-bus/commit/c03ab11bc8bbfbe8e3cb6f6ae890b05aefe40a86))
+
 ## [0.5.5](https://github.com/tclavelloux/promy-event-bus/compare/v0.5.4...v0.5.5) (2026-12-30)
 
 
